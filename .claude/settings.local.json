@@ -1,0 +1,29 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git -C \"/d/code repos/xhs_auto_post\" status)",
+      "Bash(git -C \"/d/code repos/xhs_auto_post\" remote -v)",
+      "Bash(git -C:*)",
+      "WebFetch(domain:github.com)",
+      "WebSearch",
+      "WebFetch(domain:raw.githubusercontent.com)",
+      "Bash(curl:*)",
+      "Bash(python:*)",
+      "Bash(gh release view:*)",
+      "Bash(claude mcp add:*)",
+      "Bash(claude mcp:*)",
+      "Bash(claude --print \"请调用 check_login_status 工具检查小红书登录状态，只返回结果即可\")",
+      "mcp__xiaohongshu-mcp__check_login_status",
+      "mcp__xiaohongshu-mcp__search_feeds",
+      "WebFetch(domain:knowyourself.com.cn)",
+      "WebFetch(domain:jz.n63.com)",
+      "WebFetch(domain:movie.douban.com)",
+      "WebFetch(domain:m.duitang.com)",
+      "Bash(powershell -Command:*)",
+      "Bash(dir:*)",
+      "Bash(find:*)",
+      "mcp__xiaohongshu-mcp__publish_content",
+      "Bash(claude --print \"请调用 publish_content 工具，但故意用错误参数（比如不传任何参数）来触发错误信息，这样我们可以看到这个工具需要哪些参数。如果不能故意触发错误，请描述你知道的 publish_content 的所有参数，包括可选参数。\")"
+    ]
+  }
+}

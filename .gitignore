@@ -1,0 +1,20 @@
+# xiaohongshu-mcp binaries
+bin/
+xiaohongshu-mcp-windows-amd64/
+xiaohongshu-mcp-windows-amd64.zip
+
+# Browser data (auto-downloaded by MCP)
+browser/
+
+# Cookies and session
+cookies.json
+*.cookies
+
+# Windows
+nul
+Thumbs.db
+Desktop.ini
+
+# Temp files
+*.tmp
+*.log
