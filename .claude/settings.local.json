@@ -23,7 +23,13 @@
       "Bash(dir:*)",
       "Bash(find:*)",
       "mcp__xiaohongshu-mcp__publish_content",
-      "Bash(claude --print \"请调用 publish_content 工具，但故意用错误参数（比如不传任何参数）来触发错误信息，这样我们可以看到这个工具需要哪些参数。如果不能故意触发错误，请描述你知道的 publish_content 的所有参数，包括可选参数。\")"
+      "Bash(claude --print \"请调用 publish_content 工具，但故意用错误参数（比如不传任何参数）来触发错误信息，这样我们可以看到这个工具需要哪些参数。如果不能故意触发错误，请描述你知道的 publish_content 的所有参数，包括可选参数。\")",
+      "WebFetch(domain:unsplash.com)",
+      "WebFetch(domain:www.pexels.com)",
+      "WebFetch(domain:pixabay.com)",
+      "Bash(ls:*)",
+      "Bash(tasklist:*)",
+      "WebFetch(domain:images.pexels.com)"
     ]
   }
 }
