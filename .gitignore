@@ -18,3 +18,19 @@ Desktop.ini
 # Temp files
 *.tmp
 *.log
+
+# Pipeline run artifacts (per-run drafts and published records)
+drafts/*
+posts/*
+!drafts/.gitkeep
+!posts/.gitkeep
+
+# Secrets
+.env
+.env.local
+
+# AI-generated images (don't commit, regenerate per run)
+images/*/_generated/*.png
+images/*/_generated/*.jpg
+# but DO commit the prompt index — small text file, useful for reuse across runs
+!images/*/_generated/_index.jsonl

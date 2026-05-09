@@ -35,17 +35,35 @@
 ```
 images/                    # 图片素材，按 topic 分子目录
   <topic-name>/            # 任意 topic，目录名自定
-topics/                    # topic 配置文件 (JSON)，可选
+topics/                    # topic 配置文件 (JSON)
 docs/plans/                # 实施计划文档
+drafts/                    # 流水线产出的批次草稿（gitignored）
+posts/                     # 已发布记录（gitignored）
+
+.claude/agents/            # 多 Agent 流水线角色
+  planner.md   writer.md   critic.md   visual.md
+.claude/skills/            # 编排入口
+  post-batch/   review-batch/   publish-batch/
 ```
 
-## 发帖流程
+## 发帖流程（首选：多 Agent 流水线）
+
+```
+/post-batch <topic> <count>   →  drafts/<run-id>/   （planner→writer↔critic→visual）
+/review-batch <run-id>        →  人工审稿（直接编辑 drafts/<run-id>/post-K/draft.md）
+/publish-batch <run-id>       →  调 MCP publish_content 发布
+```
+
+例：`/post-batch 道歉小人 5` 产出 5 篇候选 + 排期，审完用 `/publish-batch` 定时发布。
+详细规则见各 SKILL.md 与 agents/*.md。
+
+## 发帖流程（fallback：单篇对话式）
+
+只有当 topic 不在 `topics/` 里、或临时一次性发图时才用：
 
 1. 确认 MCP 服务已启动（`check_login_status`）
-2. 用户给出 topic，Claude 自动生成标题、正文、tags
-3. 图片来源灵活：可以是 `images/` 下已有的，也可以用户临时指定或从网上找
-4. 调用 `publish_content` 发布
-5. 如需定时发送，在发布时设置发送时间
+2. 用户给出 topic + 图片，Claude 直接生成内容
+3. 调用 `publish_content` 发布
 
 ## 内容规范
 

@@ -29,7 +29,17 @@
       "WebFetch(domain:pixabay.com)",
       "Bash(ls:*)",
       "Bash(tasklist:*)",
-      "WebFetch(domain:images.pexels.com)"
+      "WebFetch(domain:images.pexels.com)",
+      "WebFetch(domain:www.bing.com)",
+      "WebFetch(domain:duckduckgo.com)",
+      "Bash(where xiaohongshu-mcp-windows-amd64.exe)",
+      "WebFetch(domain:api.github.com)",
+      "Bash(unzip -o xiaohongshu-mcp-new.zip -d xiaohongshu-mcp-new)",
+      "Bash(cp xiaohongshu-mcp-new/xiaohongshu-mcp-windows-amd64.exe xiaohongshu-mcp-windows-amd64/xiaohongshu-mcp-windows-amd64.exe)",
+      "Bash(cp xiaohongshu-mcp-new/xiaohongshu-login-windows-amd64.exe xiaohongshu-mcp-windows-amd64/xiaohongshu-login-windows-amd64.exe)",
+      "Bash(rm -rf xiaohongshu-mcp-new xiaohongshu-mcp-new.zip)",
+      "Bash(rm -f images/apology/_generated/_probe-qwen2pro.png)",
+      "Read(//d/d/code repos/xhs_auto_post/images/apology/_generated/**)"
     ]
   }
 }
