@@ -39,7 +39,14 @@ description: Publish all ready posts in a run to xiaohongshu via MCP, using each
    - `images`: images.json 里的路径数组
    - `tags`: draft.tags
    - `schedule_at`: manifest.posts[k-1].schedule_at
-4. 把 MCP 返回写入 `posts/<run_id>-post-<k>.json`：
+4. 从 MCP 返回里**尽力提取** `feed_id` 和 `xsec_token`（这俩是后续调 `get_feed_detail` 采集互动数据的凭证，没有就采不到任何 metrics）。常见出现位置（按优先级试）：
+   - `mcp_response.feed_id` / `mcp_response.xsec_token`
+   - `mcp_response.data.feed_id` / `mcp_response.data.xsec_token`
+   - `mcp_response.url` 里的 query/path 片段（兜底用正则提）
+
+   找不到也不报错——存 `null` 即可，记录 `mcp_response` 全文供后续 reconcile 用。
+
+5. 把记录写入 `posts/<run_id>-post-<k>.json`：
 
 ```json
 {
@@ -51,14 +58,18 @@ description: Publish all ready posts in a run to xiaohongshu via MCP, using each
   "images": ["..."],
   "schedule_at": "2026-05-10T20:00:00+08:00",
   "published_at": "2026-05-09T12:34:56+08:00",
+  "feed_id": "<extracted or null>",
+  "xsec_token": "<extracted or null>",
   "mcp_response": { ... },
-  "metrics": null
+  "metrics_history": []
 }
 ```
 
-`metrics` 字段留 null，给 Phase 1 的采集器回填用。
+字段语义：
+- `feed_id` / `xsec_token`：互动数据采集凭证。值为 `null` 表示发布时没拿到，需要后续 reconcile（比如等 schedule_at 过后调 `user_profile` 按 title 匹配回填）。
+- `metrics_history`：append-only 快照列表，由 `tools/collect_metrics.py`（Phase 1）按衰减曲线追加 `{ts, likes, collects, comments, views}`。空数组 = 还没采过。
 
-5. 单篇失败：写一条 `posts/<run_id>-post-<k>.error.json` 含错误信息，**继续下一篇**。
+6. 单篇失败：写一条 `posts/<run_id>-post-<k>.error.json` 含错误信息，**继续下一篇**。
 
 ## 收尾
 
